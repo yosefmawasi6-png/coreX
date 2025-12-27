@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>coreX | Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1 class="logo">core<span>X</span></h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="products">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+</section>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const container = document.getElementById("cart-items");
+
+// عرض السلة مع زر حذف لكل منتج
+function displayCart() {
+    container.innerHTML = "";
+    cart.forEach((item, index) => {
+        let div = document.createElement("div");
+        div.className = "product-card";
+        div.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>$${item.price}</p>
+            <span class="delete" onclick="deleteItem(${index})">&#128465;</span>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function deleteItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+displayCart();
+</script>
+
+</body>
+</html>
